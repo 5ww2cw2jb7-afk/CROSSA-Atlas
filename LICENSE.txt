@@ -1,0 +1,48 @@
+CROSSA Atlas — Non-commercial Academic and Educational Use License
+
+Copyright (c) 2026 Yoshihiro Ohmori
+All rights reserved for the original CROSSA Atlas software components
+to which the author holds the relevant rights.
+
+1. Scope
+This license applies to the original CROSSA Atlas software components.
+Third-party data, annotations, software and other materials used by or
+included with CROSSA Atlas remain subject to their respective rights,
+licenses and terms of use. This license neither grants additional rights
+to third-party materials nor restricts rights independently granted by
+their respective providers or applicable law.
+
+2. Permitted use
+Permission is granted, free of charge, to access and use CROSSA Atlas
+solely for non-commercial academic research and educational purposes.
+This includes use by academic institutions, non-profit organizations
+and individual researchers for such purposes. Users may download and
+use analysis results for those research and educational purposes,
+including publication and presentation, subject to applicable third-party
+rights and terms. Users are requested to cite the original CROSSA
+publication and the relevant data sources.
+
+3. Restrictions and permissions
+Commercial use of the original CROSSA Atlas software, in whole or in
+part, including use in for-profit services, products or consulting,
+requires prior written permission from the author. Modification or
+redistribution of the original software or modified copies also requires
+prior written permission, except to the extent otherwise permitted
+by applicable law or the applicable terms of the hosting platform.
+These restrictions do not override independently applicable third-party
+licenses or rights. Any commercial use of third-party data or materials
+requires separate compliance with the relevant providers' terms.
+
+4. Inquiries
+For commercial licensing, modification or redistribution inquiries:
+ayohmori@g.ecc.u-tokyo.ac.jp
+
+5. Disclaimer
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NONINFRINGEMENT. TO THE EXTENT PERMITTED BY APPLICABLE LAW, IN NO
+EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
