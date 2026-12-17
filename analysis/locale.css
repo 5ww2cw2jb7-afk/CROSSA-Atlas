@@ -1,0 +1,34 @@
+.language-controls{display:inline-flex;align-items:center;gap:2px;border:1px solid #d1ded8;border-radius:8px;padding:3px;background:#f2f6f3;white-space:nowrap;flex-shrink:0}
+.language-controls button{appearance:none;font:600 12px/1.4 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#50665e;border:0;background:transparent;border-radius:5px;padding:5px 9px;cursor:pointer}
+.language-controls button.selected{background:#244c45;color:#fff}
+.language-controls button:focus-visible{outline:2px solid #729d8a;outline-offset:2px}
+.language-controls button:disabled{opacity:.45;cursor:wait}
+.page-links{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}
+html[lang=en] .sidebar .field span{overflow-wrap:anywhere}
+@media(max-width:640px){.header-inner,header{flex-wrap:wrap}.page-links{justify-content:flex-start}}
+
+/* Shared visual explanation of the two analysis purposes. */
+.purpose-choice .purpose-choice-content{flex:1;min-width:0}
+.purpose-choice .purpose-flow,.purpose-guide-card .purpose-flow{display:flex;align-items:center;justify-content:center;gap:7px;margin:12px 0 10px;min-width:0}
+.purpose-flow .purpose-group{display:flex;align-items:center;justify-content:center;flex:0 1 auto;min-width:0;min-height:40px;border:1px solid transparent;border-radius:7px;padding:8px 9px;font-size:12px;font-weight:600;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+.purpose-flow .purpose-a{background:#246355;color:#fff}
+.purpose-flow .purpose-b{background:#346e9c;color:#fff}
+.purpose-flow .purpose-external{background:#fff;color:#273b35;border-color:#d8e2dc}
+.purpose-flow .purpose-arrow{display:block;flex:none;color:#64796f;font-size:20px;font-weight:500;line-height:1}
+.purpose-choice .purpose-copy,.purpose-guide-card .purpose-copy{display:block;font-size:13px;line-height:1.55;color:#344b42}
+.purpose-choice .purpose-figure-label,.purpose-guide-card .purpose-figure-label{display:block;margin-top:9px;font-size:12px;font-weight:700;color:#24554a}
+.purpose-choice .purpose-figure-detail,.purpose-guide-card .purpose-figure-detail{display:block;font-size:11px;line-height:1.5;margin:3px 0 0;color:#536c62}
+.purpose-choice .purpose-example,.purpose-guide-card .purpose-example{display:block;font-size:11px;line-height:1.5;margin:7px 0 0;color:#536c62;padding-top:6px;border-top:1px solid #dce6df}
+.purpose-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.purpose-guide-card{min-width:0;border:1px solid #dce6df;background:#f8faf8;border-radius:10px;padding:18px;display:flex;flex-direction:column}
+.purpose-guide-card h4{font-size:15px;margin:0;line-height:1.5}
+.purpose-guide-card .purpose-group{font-size:13px;min-height:45px;padding:10px 12px}
+.purpose-guide-card .purpose-copy{flex:1}
+.purpose-guide-card .purpose-figure-label{padding-top:10px;border-top:1px solid #dce6df;font-size:13px}
+.purpose-guide-card .purpose-figure-detail,.purpose-guide-card .purpose-example{font-size:12px}
+@media(max-width:680px){.purpose-guide-grid{grid-template-columns:1fr}}
+@media(max-width:360px){.purpose-choice .purpose-flow{gap:4px}.purpose-flow .purpose-group{font-size:11px;padding:6px}.purpose-flow .purpose-arrow{font-size:17px}}
+
+.purpose-choice .purpose-diagram-caption{display:block;text-align:center;font-size:10px;color:#63796e;line-height:1.2;margin-top:8px}
+.purpose-choice .purpose-diagram-caption+.purpose-flow{margin:4px 0 8px}
+.purpose-choice .purpose-figure-label{font-size:11px;margin-top:5px}

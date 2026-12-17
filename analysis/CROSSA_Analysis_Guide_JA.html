@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROSSA Atlas v0.30｜使用ガイド・解析定義</title>
+<style>
+:root{color-scheme:light;--ink:#203632;--muted:#526c63;--accent:#24544a;--line:#dce6df;--bg:#f2f5f3}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}a{color:var(--accent);text-underline-offset:3px}header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-width:1120px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:20px;font-weight:700;color:var(--accent);text-decoration:none}.brand small{font-size:13px;font-weight:400;color:var(--muted)}.header-inner>a:last-child{font-size:13px;font-weight:600}.wrap{max-width:1120px;margin:auto;padding:34px 24px 56px}.intro{padding:3px 0 22px}.intro h1{font-size:32px;line-height:1.3;letter-spacing:-.5px;margin:0 0 12px}.intro p{margin:0;max-width:850px;color:var(--muted)}.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:25px;align-items:start}nav{position:sticky;top:20px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px 16px}nav strong{font-size:13px;color:var(--muted)}nav a{display:block;padding:8px 0;font-size:13px;text-decoration:none;line-height:1.5}nav a:hover{text-decoration:underline}section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:27px;margin-bottom:18px}h2{font-size:22px;line-height:1.4;margin:0 0 14px}h3{font-size:16px;margin:24px 0 8px}p,li{margin:7px 0}ol,ul{padding-left:23px}li{padding-left:3px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.mode{background:#f1f6f3;border:1px solid var(--line);border-radius:9px;padding:15px;display:flex;flex-direction:column}.mode h3{margin:0 0 6px}.mode p{font-size:14px;margin:0 0 14px;flex:1}.button{display:inline-block;align-self:flex-start;padding:7px 12px;background:var(--accent);color:white;font-size:13px;font-weight:600;text-decoration:none;border-radius:6px}.hint{background:#edf5f0;border-left:3px solid #6a9886;padding:11px 14px;margin:15px 0}.notice{background:#fbf6e9;border-left:3px solid #b28a49;padding:11px 14px;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border-bottom:1px solid var(--line);padding:10px 9px;text-align:left;vertical-align:top}th{background:#f0f5f1}td:first-child{font-weight:600;min-width:90px}figure{margin:19px 0}img{display:block;max-width:100%;height:auto;margin:auto}figcaption,small{font-size:12px;color:var(--muted)}code{background:#edf3ef;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere;font-size:.9em}.formula{background:#f5f7f5;padding:12px 14px;border-radius:7px;font-weight:600}details{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}summary{font-weight:600;cursor:pointer;color:var(--accent)}.back{margin-top:22px;text-align:right;font-size:13px}footer{font-size:12px;color:var(--muted);padding-top:5px}@media(max-width:800px){.layout{grid-template-columns:1fr;gap:15px}nav{position:static;display:flex;flex-wrap:wrap;gap:0 15px}nav strong{width:100%}nav a{padding:5px 0}.wrap{padding:24px 15px}section{padding:20px}.intro h1{font-size:26px}}@media(max-width:480px){.modes{grid-template-columns:1fr}th,td{padding:8px 6px;font-size:13px}}
+</style>
+<link rel="stylesheet" href="locale.css"></head>
+<body data-guide-lang="ja">
+<header><div class="header-inner"><a class="brand" href="../index.html">CROSSA Atlas <small>v0.30</small></a><div class="page-links"><a href="../index.html">ホームに戻る</a><div class="language-controls" data-language-controls role="group" aria-label="Language"><button type="button" data-lang-choice="ja" lang="ja" aria-pressed="true">日本語</button><button type="button" data-lang-choice="en" lang="en" aria-pressed="false">English</button></div></div></div></header>
+<div class="wrap">
+<div class="intro"><h1>使用ガイド・解析定義</h1><p>イネの転写応答成分を手がかりに、異なる実験条件間の機能的な関連を調べるためのガイドです。解析の目的に応じてモードを選び、実験比較・根拠F・機能的特徴を確認できます。</p></div>
+<div class="layout">
+<nav aria-label="目次"><strong>目次</strong><a href="#start">解析モードを選ぶ</a><a href="#concept">データと基本概念</a><a href="#paper">論文準拠モード</a><a href="#explore">自由探索モード</a><a href="#results">図と順位の読み方</a><a href="#save">結果の保存と再現</a><a href="#interpretation">解釈上の注意</a><a href="#reference">参照論文</a></nav>
+<main>
+<section id="start"><h2>解析モードを選ぶ</h2>
+<p>どちらのモードも、1,150件のRNA-seq比較から得られた225,090個の反復応答成分Fを使用します。違いはBRの構築条件を固定するか、変更できるかです。</p>
+<div class="modes"><div class="mode"><h3>論文準拠モード</h3><p>論文で定義した54 BRを使い、関心のある実験条件と他の処理との関連を解析します。論文の結果を再現したい場合や、固定BRで新しい処理を調べたい場合に適しています。</p><a href="paper.html" class="button">解析を開始</a></div><div class="mode"><h3>自由探索モード</h3><p>ネットワークの閾値や分割条件を変えてBRを新たに構築し、関心のある処理を調べます。BRの構成や機能的特徴そのものも確認できます。</p><a href="explore.html" class="button">探索を開始</a></div></div>
+<h3>両モードに共通する二つの解析目的</h3>
+<div class="purpose-guide-grid"><div class="purpose-guide-card"><h4>選択比較群と全外部比較の関係</h4><span class="purpose-flow"><span class="purpose-group purpose-a">A：乾燥処理</span><span class="purpose-arrow" aria-hidden="true">⇄</span><span class="purpose-group purpose-external">全外部比較</span></span><span class="purpose-copy">関心のある処理が、他のどの実験条件と関連するかを調べる。</span><span class="purpose-figure-label">論文 Fig. 6・7 に相当する解析</span><span class="purpose-figure-detail">BR別に集計：比較・研究の関係（Fig. 6）、GO・TF・遺伝子（Fig. 7）</span><span class="purpose-example">論文の例：N欠乏と全外部比較</span></div><div class="purpose-guide-card"><h4>二つの比較群 A × B の関係</h4><span class="purpose-flow"><span class="purpose-group purpose-a">A：乾燥処理</span><span class="purpose-arrow" aria-hidden="true">⇄</span><span class="purpose-group purpose-b">B：高温処理</span></span><span class="purpose-copy">指定した二つの処理群の間の機能的関連を調べる。</span><span class="purpose-figure-label">論文 Fig. 5 に相当する解析</span><span class="purpose-figure-detail">BR横断で集計（Fig. 5形式）＋ BR別内訳（Fig. 6・7形式）</span><span class="purpose-example">論文の例：乾燥 × 高温など既知ストレス5組</span></div></div>
+<div class="hint"><strong>乾燥と高温の例：</strong> Aに乾燥と高温を一緒に選ぶと、乾燥＋高温とその他の比較との関係を調べます。乾燥と高温の間の関連を知りたい場合は、Aに乾燥、Bに高温を選択します。</div>
+<p>専用ソフトのインストールは不要です。解析はブラウザ内で行います。画面上部から、BRの再構築や解析の再実行をせずに表示言語を切り替えられます。</p>
+</section>
+<section id="concept"><h2>データと基本概念</h2>
+<p>対象はイネの1,150件のRNA-seq比較（303 BioProject）です。比較は処理と対照などの一組の比較実験を指し、研究ID（BioProject）は複数の比較を含むことがあります。</p>
+<figure><img src="Figure_1_concept.png" alt="H、Fと比較間の関連を表す論文Fig. 1の模式図"><figcaption>論文 Fig. 1：反復転写応答成分と比較間の関係の模式図。</figcaption></figure>
+<table><thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
+<tr><td>H</td><td>広い共応答領域。65%の一致条件を用いた探索領域。</td></tr>
+<tr><td>F</td><td>複数の比較のそれぞれで、構成遺伝子すべてが高FC順位に含まれる反復転写応答成分。F同士で遺伝子や支持比較が重複することがあります。</td></tr>
+<tr><td>BR</td><td>研究をまたぐ直接・厳密間接関係から構築される比較集合と、その内部で採用された関係（辺）。複数のBRに同じ比較が含まれることがあります。</td></tr>
+<tr><td>D</td><td>直接関係。同一のFを共有する比較間の関係で、共有Fが根拠となります。</td></tr>
+<tr><td>I+</td><td>直接共有Fがあり、さらに両比較に固有のFが第三の比較で共起する厳密間接関係。間接の根拠Fから直接共有Fは除きます。</td></tr>
+<tr><td>I0</td><td>直接共有Fはなく、両比較に固有のFが第三の比較で共起する厳密間接関係。</td></tr>
+</tbody></table>
+<p>BRそのものの構成と、特定の処理から外部比較へ結び付く関係は異なる集計対象です。論文準拠モードは後者を中心に解析します。</p>
+</section>
+<section id="paper"><h2>論文準拠モード</h2>
+<p>固定54 BRと論文の計算方法を用いて、焦点にした実験条件が、どのBR・関係層を通じて他の比較と結び付くかを調べます。</p>
+<h3>任意の比較で解析する</h3>
+<ol><li>「任意の比較を選ぶ」を選択し、「解析の目的」で全外部比較との関係か、二つの比較群 A × B の関係かを選びます。</li><li>キーワード、オートタグ、研究ID、組織などから比較群Aを検索し、候補を個別にチェックするか「候補をすべて追加」を押します。異なる検索から追加することもできます。</li><li>A × B の場合だけ表示される比較群Bの検索欄から、相手側の比較を検索・選択します。両群に選択された比較は論文Fig. 5と同じく両群から除外します。必要に応じて追加の相手除外IDを指定できます。</li><li>現在の解析条件で有効な比較群A・B、重複除外、使用BRを確認し、「解析を実行」を押します。全外部比較を対象にする場合、Bの選択は不要です。</li></ol>
+<div class="hint"><strong>検索と選択は別の操作です。</strong> 検索結果が表示されても、チェックまたは候補追加を行わない限り比較群には含まれません。異なる検索項目はAND、同じ項目のカンマ区切りはORとして扱います。A × B では各群に有効な比較が1件以上必要です。</div>
+<h3>論文の解析例を再現する</h3>
+<table><thead><tr><th>解析例</th><th>対象と出力</th></tr></thead><tbody><tr><td>N欠乏<br>Fig. 6・7</td><td>論文で選択した8比較（5研究）を対象に、BR別の関係とGO・TF family・遺伝子の特徴を解析します。N・P複合欠乏のFPKM_T0424は論文の追加除外条件として適用されます。</td></tr><tr><td>既知ストレス5組<br>Fig. 5</td><td>Drought × Osmotic、Drought × ABA、Salt × Osmotic、JA × Blast、Drought × Heatの5組の関係を再現します。両タグを持つ比較は各組から除外します。</td></tr></tbody></table>
+<p>論文の解析例を選ぶと実際の比較集合が表示されます。別の比較・組み合わせを調べるときは「任意の比較を選ぶ」に戻ります。再現例の選択・除外条件は引き継がれません。</p>
+</section>
+<section id="explore"><h2>自由探索モード</h2>
+<p>固定Fから得られる研究横断の関係を用いて、新しいBRを構築します。論文の54 BRは変更されません。</p>
+<h3>1. BRを構築する</h3>
+<ol><li>直接・間接ネットワークの種類と探索条件を設定します。初めて使用する場合は論文の初期条件から始めると比較しやすくなります。</li><li>必要に応じて「構築・採用辺の詳細条件」を開きます。画面右側で各パラメータの意味、現在値、変更例を確認できます。</li><li>「BRを構築」を押し、完了後に解析方法を選択します。</li></ol>
+<table><thead><tr><th>主な設定</th><th>意味・使い方</th></tr></thead><tbody>
+<tr><td>ネットワーク</td><td>直接は同一Fの共有、間接は共有プロファイルの類似性と厳密仲介関係を利用してBR候補を作ります。</td></tr>
+<tr><td>類似度 C</td><td>間接関係に用いる、正規化F共有プロファイル同士のコサイン類似度（0〜1）。下限を高くすると、より類似性の高い間接ペアが候補になります。</td></tr>
+<tr><td>resolution</td><td>Louvain法によるコミュニティ分割の細かさ。高い値ほど細かなまとまりになりやすい傾向があります。</td></tr>
+<tr><td>候補の統合</td><td>直接・間接の候補の比較集合が指定のJaccard閾値以上重なると、和集合を追加候補にできます。同一構成の候補は重複除去します。</td></tr>
+<tr><td>採用辺の条件</td><td>構成比較が決まった後、BR内部で根拠として採用する直接・間接関係を決めます。候補構築時の条件とは別です。</td></tr>
+</tbody></table>
+<div class="hint"><strong>複数条件は必須ではありません。</strong> 例えば間接のみで <code>0.4:1</code> と入力すると、C ≥ 0.4、resolution = 1の一条件を探索します。論文の初期値は直接2条件・間接4条件です。カンマ区切りは独立した条件であり、探索範囲ではありません。条件の効果を比較するときは、他の設定（採用C、seed等）を一定にします。</div>
+<details><summary>論文の6設定と詳細条件</summary><p>直接：resolution 0.7、1.4。間接：C:resolution = 0.4:0.7、0.4:1.4、0.3:1、0.5:1。論文規則ではI:0.3由来の候補でC ≥ 0.3、その他でC ≥ 0.4の間接辺を採用します。</p><p>最低共有F数、直接Jaccard下限、最低厳密仲介比較数、BR最小比較数、和集合追加、統合Jaccard閾値、乱数seed、採用辺条件を変更できます。間接のC:resolutionを編集すると採用Cも変更されるため、構築条件だけの効果を見る場合は採用側を再確認します。「論文の6設定に戻す」で初期条件に復帰します。</p></details>
+<h3>2. 関心のある処理を調べる</h3>
+<p>構築が終わると「処理から調べる」が選択されています。関心のある比較を論文準拠モードと同じ検索・選択手順で指定し、「解析を実行」を押します。構築した新規BRはすべて自動的に解析対象となるため、BRを個別に選ぶ必要はありません。</p>
+<p>論文準拠モードと同じ「解析の目的」から選べます。全外部比較との関連ではAのみ選びます。例えばN欠乏と高温処理の間だけを調べる場合は「二つの比較群 A × B の関係」を選び、AにN欠乏、Bに高温処理を別々に選択します。両群の重複比較は両方から除外し、Fig. 5形式のBR横断集計とFig. 6・7形式のBR別集計を生成します。</p>
+<h3>BR自体の特徴を確認する（補助）</h3>
+<p>特定の新規BRの構成や機能的特徴を知りたい場合は、解析方法を「BRの構成・機能的特徴を確認」に変更し、対象BRを選択して解析します。この場合、採用辺の両端の根拠Fと研究から機能的特徴を集計します。処理起点の解析とは集計対象が異なります。新規BRのXBR番号は構築ごとの識別番号で、論文の固定BR番号とは対応しません。</p>
+<h3>解析・表示の詳細条件（任意）</h3>
+<table><thead><tr><th>設定</th><th>結果への影響</th></tr></thead><tbody><tr><td>関係層</td><td>D・I+・I0のうち解析する層を選びます。</td></tr><tr><td>代表特徴数 k</td><td>各BR・層のGO、TF family、遺伝子それぞれの上位kを図の候補にします。初期値は3です。</td></tr><tr><td>表示カテゴリ数</td><td>研究カテゴリー図に表示する最大カテゴリ数。初期値は12です。比較の検索候補数ではありません。</td></tr><tr><td>順位の背景</td><td>全固定F辞書、または焦点比較が支持するFの和集合（BR全体の場合は採用辺の端点の全支持F）を基準にします。背景を変更すると差と順位が変わります。</td></tr><tr><td>表示の閾値</td><td>最低根拠F数、相手研究数、含有率、差（pp）で図や表示を絞ります。計算の分母と全順位は変わりません。</td></tr></tbody></table>
+<p>構築条件を変更した場合にはBRを再構築してください。新規BRのカタログと構築条件も保存できます。</p>
+</section>
+<section id="results"><h2>図と順位の読み方</h2>
+<p>解析後は「論文様式の図」「GO・TF・遺伝子全順位」「BR・比較・根拠」を使い分け、結果を多面的に確認できます。</p>
+<h3>Fig. 5 形式：二つの比較群の関係</h3>
+<p>論文の既知ストレス5組、または任意の比較群A × Bについて、関係層ごとに採用ペアと根拠FをBR間で重複除去します。AパネルはBRごとの採用関係の有無、B・CパネルはBR横断の根拠FにおけるGO、TF family、遺伝子の含有率と背景との差に基づく代表特徴を示します。任意の2群解析では「A × B（BR横断）」の全順位と根拠Fも保存できます。BR別の採用ペア数の単純な合計ではありません。</p>
+<p>A × BのFig. 6・7形式は同じ2群に限定したBR別集計です。自由探索で背景・代表特徴数などを変更した場合、変更した設定をBR横断集計にも適用します。</p>
+<h3>Fig. 6 形式：比較と研究カテゴリー</h3>
+<p><strong>A：</strong> 各焦点比較・BR・関係層で採用辺の端点根拠Fを重複除去し、その比較の全支持F数に対する割合（%）を示します。</p>
+<p><strong>B：</strong> BR・関係層ごとに、カテゴリに該当する相手BioProject数をその層の全相手BioProject数で割った割合です。セルの数値は研究数、色は割合を示します。同一カテゴリ内では研究を重複除去しますが、カテゴリ間で重複することがあります。カテゴリ表示順はBR・層間の研究数の合計によります。</p>
+<h3>Fig. 7 形式：GO、TF family、遺伝子の特徴</h3>
+<p>各BR・層について、焦点側・相手側の根拠Fを重複除去した集合Uを用います。GOはFに付与された有意な濃縮注釈、TF familyと個別遺伝子はFの構成に含まれるかどうかで集計します。</p>
+<div class="formula">含有率（%）＝ 100 × 特徴を含むFの数 ÷ 根拠Fの総数<br>差（pp）＝ 含有率 − 背景率</div>
+<p>論文の背景率は全225,090 F辞書に対する含有率です。GO、TF family、遺伝子を別々に、差の降順（同値は特徴IDの昇順）で順位付けします。各解析範囲の上位kの和集合を図に用い、表示されたすべての範囲での実際の含有率を示します。</p>
+<p>灰色は根拠Fなし、0%は根拠Fがあるもののその特徴が含まれないことを示します。枠は代表順位を示し、統計的有意差を意味しません。</p>
+<div class="hint"><strong>読み取り例：</strong> 論文のN欠乏例では、BR09・I+の相手研究に白葉枯病（PRJNA264278）が含まれます。根拠F 837個のうち、硝酸同化のGO注釈を持つFは91個（10.87%）で、全固定F辞書では約0.61%です。これは関連を解釈するための手掛かりであり、活性上昇や因果関係を表すものではありません。</div>
+<h3>全順位と根拠の確認</h3><p>図に表示されない特徴も順位表から検索できます。BR・層、特徴の種類、遺伝子ID・名称などを指定し、含有F数、背景率、差、順位を確認できます。「BR・比較・根拠」では採用ペアと根拠F IDを調べられます。</p>
+</section>
+<section id="save"><h2>結果の保存と再現</h2>
+<table><thead><tr><th>保存対象</th><th>形式・内容</th></tr></thead><tbody><tr><td>図</td><td>SVG・PNG。拡大や図の編集にはSVGが適しています。非常に大きな図もSVGを推奨します。</td></tr><tr><td>順位・集計表</td><td>CSVまたは圧縮CSV（CSV.gz）。表示中の絞り込み結果と、ゼロ含有を含む全特徴順位を区別して保存できます。</td></tr><tr><td>根拠データ</td><td>採用ペア、端点割合、研究カテゴリー、根拠F ID、特徴含有数。</td></tr><tr><td>解析条件</td><td>JSON。解析目的、比較群A・Bの選択、両群からの重複除外、有効比較、BR、関係層、背景、代表数、表示条件を記録します。自由探索ではBR構築条件も保存します。</td></tr><tr><td>再現用ファイル</td><td>図・解析条件・根拠データ・全特徴含有数をまとめて保存できます。</td></tr></tbody></table>
+<p>比較ID、BR番号、F IDを用いて結果を照合できます。F indexは0始まり（RP000001 = index 0）です。新規BRを比較する場合はXBR番号だけでなく構築条件・構成比較も保存してください。</p>
+</section>
+<section id="interpretation"><h2>解釈上の注意</h2>
+<p>Fは遺伝子や支持比較の重複を許容するため、独立した生物学的機能単位や独立標本とは限りません。特徴の含有率・背景との差は機能的関連を探索する記述的な指標であり、発現量、発現変化の方向、統計的有意性、因果関係を示すものではありません。</p>
+<p>結果の解釈には、個々の研究の実験設計、比較の偏り、遺伝子注釈、Fの抽出条件を考慮する必要があります。</p>
+<p>CROSSA Atlasの解析対象は固定の1,150比較と225,090 Fです。自由探索ではBR構築条件を変更できますが、H・Fの抽出条件、比較母集団、新しいRNA-seqデータの取り込みは対象外です。</p>
+</section>
+<section id="reference"><h2>参照論文</h2><p>Yoshihiro Ohmori. <em>Functional associations among diverse stress responses in rice inferred from recurrent transcriptional response components.</em></p><p>論文の解析定義・固定データに基づいて、比較間の関連解析とBR構築を行います。論文の図番号は本文中の解析内容に対応しています。</p></section>
+<footer><a href="../index.html">CROSSA Atlas ホームへ戻る</a></footer>
+</main></div></div>
+<script src="locale_strings.js"></script><script src="locale.js"></script></body></html>
