@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use CROSSA Atlas in your research, please cite this software."
+title: "CROSSA Atlas"
+type: software
+authors:
+  - family-names: Ohmori
+    given-names: Yoshihiro
+version: "0.30"
+repository-code: "https://github.com/5ww2cw2jb7-afk/CROSSA-Atlas"
+url: "https://5ww2cw2jb7-afk.github.io/CROSSA-Atlas/"
+license-url: "https://github.com/5ww2cw2jb7-afk/CROSSA-Atlas/blob/main/LICENSE.txt"
+keywords:
+  - rice
+  - transcriptomics
+  - gene expression
+  - functional associations
+  - bioinformatics
