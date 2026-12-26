@@ -57,15 +57,33 @@ CROSSA Atlasは、[LICENSE.txt](LICENSE.txt) に基づき、非商用の学術�
 
 ## Citation / 引用
 
-If you use CROSSA Atlas in your research, please cite:
+If you use CROSSA Atlas in your research, please cite both
+the original CROSSA publication (when available) and the
+specific software version used, as well as the relevant
+data sources.
 
-CROSSA Atlasを研究に使用した場合は、以下を引用してください。
+CROSSA Atlasを研究に使用した場合は、CROSSAの原著論文
+（公開後）、使用したソフトウェアのバージョン、および
+関連するデータ出典を引用してください。
 
-> Ohmori, Y. (2026). CROSSA Atlas (Version v0.30) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25660561
+### Original Publication / 原著論文
 
-Machine-readable citation information is available in [CITATION.cff](CITATION.cff).
+A manuscript describing the CROSSA analytical framework
+and its application to plant nutrition is being prepared
+for publication. Citation information will be provided
+upon publication.
 
-機械可読な引用情報は [CITATION.cff](CITATION.cff) に記載されています。
+CROSSAの解析手法および植物栄養学への応用に関する論文を
+準備しています。掲載後に引用情報を追記します。
+
+### Software / ソフトウェア
+
+> Ohmori, Y. (2026). CROSSA Atlas (Version v0.30)
+> [Computer software]. Zenodo.
+> https://doi.org/10.5281/zenodo.25660561
+
+Machine-readable software citation information is
+available in [CITATION.cff](CITATION.cff).
 
 ## Archived Versions / バージョン別アーカイブ
 
@@ -85,8 +103,5 @@ For reproducibility, please cite the DOI of the specific version used in your re
 
 研究の再現性を確保するため、実際に使用したバージョン固有のDOIを引用してください。
 
-## Associated Publication / 関連論文
-
-A manuscript describing the CROSSA analytical framework and its application to plant nutrition is being prepared for publication. Citation information will be provided upon publication.
 
 CROSSAの解析手法および植物栄養学への応用に関する論文を準備しています。掲載後に引用情報を追記します。
