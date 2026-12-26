@@ -6,6 +6,8 @@ authors:
   - family-names: Ohmori
     given-names: Yoshihiro
 version: "0.30"
+doi: "10.5281/zenodo.25660561"
+date-released: "2026-12-26"
 repository-code: "https://github.com/5ww2cw2jb7-afk/CROSSA-Atlas"
 url: "https://5ww2cw2jb7-afk.github.io/CROSSA-Atlas/"
 license-url: "https://github.com/5ww2cw2jb7-afk/CROSSA-Atlas/blob/main/LICENSE.txt"
