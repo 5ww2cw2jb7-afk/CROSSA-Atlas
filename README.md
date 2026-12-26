@@ -103,5 +103,3 @@ For reproducibility, please cite the DOI of the specific version used in your re
 
 研究の再現性を確保するため、実際に使用したバージョン固有のDOIを引用してください。
 
-
-CROSSAの解析手法および植物栄養学への応用に関する論文を準備しています。掲載後に引用情報を追記します。
