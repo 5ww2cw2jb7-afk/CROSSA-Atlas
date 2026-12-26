@@ -10,7 +10,8 @@ Developed by **Ohmori Lab**
 
 ## Access / アクセス
 
-- [Launch CROSSA Atlas](https://5ww2cw2jb7-afk.github.io/CROSSA-Atlas/)
+- [Launch CROSSA Atlas (latest version)](https://5ww2cw2jb7-afk.github.io/CROSSA-Atlas/)
+- [Launch CROSSA Atlas v0.30 (fixed research version)](https://5ww2cw2jb7-afk.github.io/CROSSA-Atlas/v0.30/)
 - [GitHub Release v0.30](https://github.com/5ww2cw2jb7-afk/CROSSA-Atlas/releases/tag/v0.30)
 - [Zenodo Archive v0.30](https://doi.org/10.5281/zenodo.25660561)
 - [License / 利用条件](LICENSE.txt)
